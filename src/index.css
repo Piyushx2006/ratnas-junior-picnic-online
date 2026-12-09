@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FEF08A;
+    color: #111827;
+  }
+
+  h1, h2, h3, .font-comic {
+    font-family: 'Fredoka', system-ui, sans-serif;
+  }
+}
+
+/* Hard Comic Neubrutalist utilities (100% opaque, ZERO glassmorphism) */
+.brutal-card {
+  background-color: #ffffff;
+  border: 3px solid #111827;
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.brutal-card-sm {
+  background-color: #ffffff;
+  border: 3px solid #111827;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.brutal-btn {
+  border: 3px solid #111827;
+  box-shadow: 4px 4px 0px #000000;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.brutal-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 2.5D Ludo Tilt Board Perspective */
+.board-perspective-wrapper {
+  perspective: 1100px;
+}
+
+.board-surface-tilted {
+  transform-origin: 50% 35%;
+  transform: perspective(1100px) rotateX(14deg) scale(0.86);
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-surface-flat {
+  transform-origin: 50% 50%;
+  transform: perspective(1100px) rotateX(0deg) scale(1);
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating 3D Landmark Bobbing */
+@keyframes floatBob {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-7px) scale(1.04);
+  }
+}
+
+@keyframes landmarkSpring {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.32) rotate(-6deg);
+  }
+  65% {
+    transform: translate(-50%, -50%) scale(0.92) rotate(5deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+.landmark-bob {
+  animation: floatBob 2.8s ease-in-out infinite;
+}
+
+.landmark-spring {
+  animation: landmarkSpring 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Ludo Clickable Marble Pulse */
+@keyframes ludoPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.9), 0 0 0 0 rgba(239, 68, 68, 0.8);
+  }
+  50% {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.95), 0 0 0 11px rgba(239, 68, 68, 0.5);
+  }
+}
+
+.marble-ready-pulse {
+  animation: ludoPulse 1s ease-in-out infinite;
+}
+
+/* 3D Cube Dice CSS */
+.dice-scene {
+  width: 84px;
+  height: 84px;
+  perspective: 420px;
+}
+
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dice-cube.rolling {
+  animation: diceTumble 0.55s linear infinite;
+}
+
+@keyframes diceTumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.08);
+  }
+  50% {
+    transform: rotateX(220deg) rotateY(190deg) rotateZ(90deg) scale(1.14);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg) scale(1.08);
+  }
+}
+
+.dice-face {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  background-color: #ffffff;
+  border: 3.5px solid #111827;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 11px;
+  gap: 4px;
+  backface-visibility: hidden;
+  box-shadow: inset -4px -4px 0px #e5e7eb;
+}
+
+.dice-face-1 { transform: rotateY(0deg) translateZ(42px); }
+.dice-face-2 { transform: rotateY(90deg) translateZ(42px); }
+.dice-face-3 { transform: rotateX(90deg) translateZ(42px); }
+.dice-face-4 { transform: rotateX(-90deg) translateZ(42px); }
+.dice-face-5 { transform: rotateY(-90deg) translateZ(42px); }
+.dice-face-6 { transform: rotateY(180deg) translateZ(42px); }
+
+/* Custom thin comic scrollbar */
+.comic-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.comic-scroll::-webkit-scrollbar-track {
+  background: #FEF9C3;
+  border-left: 2px solid #111827;
+}
+.comic-scroll::-webkit-scrollbar-thumb {
+  background: #FACC15;
+  border: 2px solid #111827;
+}

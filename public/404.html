@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting — Ratna's Junior Picnic Online</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var segments = loc.pathname.split('/').filter(Boolean);
+        var basePath =
+          loc.hostname.endsWith('.github.io') && segments.length > 0
+            ? '/' + segments[0] + '/'
+            : '/';
+        loc.replace(loc.origin + basePath + loc.search + loc.hash);
+      })();
+    </script>
+  </head>
+  <body style="background:#FEF08A;color:#111827;font-family:sans-serif;padding:2rem;">
+    Redirecting to Ratna's Junior Picnic Online...
+  </body>
+</html>
